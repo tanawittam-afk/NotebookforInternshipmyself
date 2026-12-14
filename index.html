@@ -491,6 +491,51 @@ button.ws-chev:hover { background: var(--surface-3); }
 .tag-chip:disabled { opacity: .45; cursor: default; }
 .bld-img { display: block; max-width: 100%; height: auto; margin: 0 auto; border-radius: 12px; border: 1px solid var(--border); cursor: zoom-in; }
 .bld-floor { flex: none; min-width: 64px; justify-content: center; }
+/* benefits view */
+.ben-img-wrap { display: flex; flex-direction: column; align-items: center; gap: 6px; margin-bottom: 16px; }
+.ben-img-wrap .bld-img { max-height: 560px; object-fit: contain; background: var(--surface-2); }
+.ben-img-hint { font-size: 12px; color: var(--muted); }
+.ben-filters { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 16px; }
+.ben-filters .tag-chip.on { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-hover); font-weight: 600; }
+.ben-sec { margin-top: 18px; }
+.ben-sec:first-of-type { margin-top: 4px; }
+.ben-sec-title { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; font-family: var(--font-head); font-size: 15px; font-weight: 600; color: var(--navy); }
+.ben-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.ben-park-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.ben-card { display: flex; flex-direction: column; gap: 8px; padding: 14px; border: 1px solid var(--border); border-radius: 13px; background: var(--surface); transition: border-color .15s; }
+.ben-card:hover { border-color: var(--border-strong); }
+.ben-card.wide { grid-column: 1 / -1; }
+.ben-card-head { display: flex; align-items: flex-start; gap: 10px; }
+.ben-ic { flex: none; width: 32px; height: 32px; border-radius: 9px; background: var(--accent-soft); color: var(--accent-hover); display: grid; place-items: center; }
+.ben-title-wrap { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.ben-title { font-family: var(--font-head); font-size: 14.5px; font-weight: 600; color: var(--text); line-height: 1.3; }
+.ben-tag { align-self: flex-start; display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 600; line-height: 1.4; }
+.ben-tag.t-info { background: var(--accent-soft); color: var(--accent-hover); }
+.ben-tag.t-ok   { background: var(--success-soft); color: var(--success); }
+.ben-tag.t-warn { background: var(--warn-soft); color: var(--warn); }
+.ben-tag.t-navy { background: var(--navy-soft); color: var(--navy); }
+.ben-list { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; font-size: 13.5px; line-height: 1.55; color: var(--text); }
+.ben-list .mut { color: var(--muted); }
+.ben-note { padding: 8px 10px; border-radius: 9px; font-size: 12.5px; line-height: 1.5; font-weight: 500; }
+.ben-note.danger { background: var(--danger-soft); color: var(--danger); }
+.ben-note.warn { background: var(--warn-soft); color: var(--warn); }
+.ben-note.info { background: var(--accent-softer); color: var(--accent-hover); }
+.ben-park-card { display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--border); border-radius: 13px; background: var(--surface); }
+.ben-park-head { padding: 10px 12px; background: var(--navy-soft); color: var(--navy); font-family: var(--font-head); font-size: 14px; font-weight: 600; border-bottom: 1px solid var(--border); }
+.ben-park-body { padding: 12px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.ben-rate { display: flex; flex-direction: column; gap: 1px; font-size: 13.5px; line-height: 1.4; }
+.ben-rate-label { font-size: 12px; color: var(--muted); }
+.ben-rate-val { font-weight: 600; color: var(--navy); }
+.ben-subnote { font-size: 11.5px; color: var(--muted); margin-top: 1px; }
+.ben-days { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 2px; }
+.ben-day-pill { display: inline-flex; align-items: center; padding: 4px 12px; border-radius: 999px; background: var(--navy); color: var(--on-navy); font-family: var(--font-head); font-size: 14px; font-weight: 600; }
+@media (max-width: 720px) {
+  .ben-grid, .ben-park-grid { grid-template-columns: minmax(0, 1fr); }
+  .ben-rate { flex-direction: row; align-items: baseline; justify-content: space-between; gap: 8px; }
+  .ben-rate-label { font-size: 13.5px; }
+  .ben-rate-val { text-align: right; }
+}
+@media (pointer: coarse) { .ben-filters .tag-chip { min-height: var(--tap); } }
 .timeline-date { display: flex; align-items: center; gap: 6px; margin: 12px 0 6px; font-size: 12.5px; font-weight: 600; }
 
 /* Under 1180px the workspace sidebar becomes a left drawer (mirrors the daily panel drawer) */
@@ -1638,6 +1683,12 @@ const ICONS = {
   circle: <circle cx="12" cy="12" r="9" />,
   half: <><circle cx="12" cy="12" r="9" /><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" stroke="none" /></>,
   chevronDown: <polyline points="6 9 12 15 18 9" />,
+  gift: <><polyline points="20 12 20 22 4 22 4 12" /><rect x="2" y="7" width="20" height="5" /><line x1="12" y1="22" x2="12" y2="7" /><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z" /><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z" /></>,
+  shield: <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />,
+  heart: <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />,
+  car: <><path d="M5 17H3v-5l2-5h14l2 5v5h-2" /><circle cx="7.5" cy="17.5" r="2.5" /><circle cx="16.5" cy="17.5" r="2.5" /><path d="M5 12h14" /></>,
+  award: <><circle cx="12" cy="8" r="6" /><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11" /></>,
+  coin: <><circle cx="12" cy="12" r="9" /><path d="M12 7v10" /><path d="M15 9.5c0-1.1-1.3-2-3-2s-3 .9-3 2 1.3 2 3 2 3 .9 3 2-1.3 2-3 2-3-.9-3-2" /></>,
 };
 function Icon({ name, size = 18, strokeWidth = 1.8 }) {
   return (
@@ -2934,6 +2985,256 @@ function BuildingView() {
 }
 
 /* ============================================================
+   12d. BENEFITS — Company benefits summary & infographic
+   ============================================================ */
+const PLANB_BENEFITS_IMG = "assets/plan-b-benefits.jpg";
+const BENEFIT_CATS = [
+  { id: "all", label: "ทั้งหมด" },
+  { id: "core", label: "สิทธิประโยชน์" },
+  { id: "leave_bonus", label: "วันลา & โบนัส" },
+  { id: "parking", label: "ค่าที่จอดรถ" },
+  { id: "onboarding", label: "เอกสาร & เริ่มงาน" },
+];
+const BENEFIT_ITEMS = [
+  {
+    id: "sso", cat: "core", icon: "shield", title: "กองทุนประกันสังคม",
+    tag: "พื้นฐาน", tagTone: "t-navy",
+    points: ["สิทธิประโยชน์พื้นฐานสำหรับพนักงานตามกฎหมาย"],
+    search: "กองทุนประกันสังคม สิทธิประโยชน์พื้นฐาน พนักงาน ประกันสังคม",
+  },
+  {
+    id: "grab", cat: "core", icon: "car", title: "สวัสดิการค่า Grab",
+    tag: "หลังผ่านทดลองงาน", tagTone: "t-info",
+    points: ["มีค่า Grab ให้ตามตำแหน่ง", "ได้รับสิทธิ์นี้หลังผ่านช่วงทดลองงาน"],
+    search: "ค่า Grab แกร็บ เดินทาง ตามตำแหน่ง หลังผ่านทดลองงาน ผ่านโปร",
+  },
+  {
+    id: "accident", cat: "core", icon: "shield", title: "ประกันอุบัติเหตุ",
+    tag: "เฉพาะกลุ่มเสี่ยง", tagTone: "t-warn",
+    points: ["สำหรับพนักงานที่มีความเสี่ยงในการปฏิบัติงาน"],
+    search: "ประกันอุบัติเหตุ พนักงานที่มีความเสี่ยง อุบัติเหตุ",
+  },
+  {
+    id: "health", cat: "core", icon: "heart", title: "ประกันชีวิตและประกันสุขภาพ",
+    tag: "ตาม LEVEL", tagTone: "t-info",
+    points: ["คุ้มครองทั้ง IPD (ผู้ป่วยใน) และ OPD (ผู้ป่วยนอก) ตาม Level"],
+    search: "ประกันชีวิต ประกันสุขภาพ IPD OPD LEVEL ผู้ป่วยใน ผู้ป่วยนอก",
+  },
+  {
+    id: "pvd", cat: "core", icon: "coin", title: "กองทุนสำรองเลี้ยงชีพ (PVD)",
+    tag: "ผ่านโปร 119 วัน", tagTone: "t-ok", wide: true,
+    points: [
+      "สมัครได้ทันทีเมื่อผ่านการทดลองงาน 119 วัน",
+      "พนักงานสะสมได้สูงสุด 5–15% และบริษัทช่วยสมทบ 5%",
+      "ใช้ธนาคารกสิกรไทย (K-Bank) สำหรับกองทุนสำรองเลี้ยงชีพ",
+    ],
+    search: "กองทุนสำรองเลี้ยงชีพ PVD 119 วัน 5-15% สมทบ 5% ธนาคารกสิกรไทย K-Bank",
+  },
+  {
+    id: "leave", cat: "leave_bonus", icon: "calendar", title: "วันลา (ป่วย / คลอด / กิจ)",
+    tag: "ใช้ได้ทันทีไม่ต้องรอผ่านโปร", tagTone: "t-ok",
+    points: [
+      "สามารถใช้ได้ทันทีโดยไม่ต้องรอพ้นช่วงทดลองงาน",
+      "ต้องแจ้งให้หัวหน้างานทราบล่วงหน้า (กรณีลาป่วยให้แจ้งเร็วที่สุด)",
+      "ต้องทำรายการลาในระบบอย่างเป็นทางการ ไม่เช่นนั้นจะถือว่าขาดงาน",
+    ],
+    note: { tone: "warn", text: "ต้องแจ้งหัวหน้างาน + ทำรายการลาในระบบทุกครั้ง มิฉะนั้นถือว่าขาดงาน" },
+    search: "วันลา ลาป่วย ลาคลอด ลากิจ ไม่ต้องรอพ้นทดลองงาน แจ้งหัวหน้า ระบบ ขาดงาน",
+  },
+  {
+    id: "bonus", cat: "leave_bonus", icon: "award", title: "โบนัส & Associate Leave",
+    tag: "เงื่อนไขสิ้นปี", tagTone: "t-navy",
+    points: [
+      "Associate ลาได้ 10 วัน ในปีที่หนึ่ง",
+      "ผ่านโปรก่อนสิ้นปี → ได้ Bonus",
+      "เข้างานก่อนเดือน ก.ย. → ได้ Bonus",
+      "เข้างานตั้งแต่ 3 ก.ย. เป็นต้นไป → ไม่ได้ Bonus",
+    ],
+    note: { tone: "info", text: "จุดตัดโบนัส: เข้างานก่อน ก.ย. และผ่านโปรก่อนสิ้นปีได้ Bonus · 3 ก.ย. เป็นต้นไปไม่ได้" },
+    search: "โบนัส Bonus Associate ลาได้ 10 วัน ปีที่หนึ่ง ผ่านโปร สิ้นปี ก.ย. 3 ก.ย.",
+  },
+];
+const PARKING_BUILDINGS = [
+  {
+    id: "planb", name: "Plan B Tower",
+    rates: [
+      { label: "รถยนต์รายเดือน", val: "2,000 บาท/เดือน", sub: "First come first serve" },
+      { label: "จักรยานยนต์รายเดือน", val: "300 บาท/เดือน" },
+      { label: "รถยนต์รายวัน", val: "100 บาท/วัน" },
+    ],
+    search: "Plan B Tower ที่จอดรถ รถยนต์ 2,000 First come first serve จักรยานยนต์ 300 รายวัน 100",
+  },
+  {
+    id: "circle", name: "Circle Condominium",
+    rates: [
+      { label: "จอดรถรายเดือน", val: "2,200 บาท/เดือน" },
+      { label: "รายวัน", val: "30 บาท/ชั่วโมง" },
+    ],
+    warning: "กรณีจอดรถค้างคืน ต้องแจ้งล่วงหน้า 1 วัน หากฝ่าฝืนจะถูกล็อคล้อ และเสียค่าปรับ 500 บาท",
+    search: "Circle Condominium จอดรถ 2,200 รายวัน 30 ชั่วโมง ค้างคืน แจ้งล่วงหน้า 1 วัน ล็อคล้อ ค่าปรับ 500",
+  },
+  {
+    id: "thanapoom", name: "Thanapoom Tower",
+    rates: [
+      { label: "รถยนต์รายเดือน", val: "2,140 บาท/เดือน" },
+      { label: "รายวัน (รายชั่วโมง)", val: "40 บาท/ชั่วโมง" },
+      { label: "รายวัน (เหมาวัน)", val: "100 บาท/วัน" },
+    ],
+    search: "Thanapoom Tower รถยนต์ 2,140 รายวัน 40 ชั่วโมง 100 บาท",
+  },
+];
+const ONBOARDING_DOCS = [
+  "สำเนาทะเบียนรถยนต์ / จักรยานยนต์",
+  "สำเนาบัตรประชาชน",
+  "เอกสารยินยอมการหักเงินเดือน (ติดต่อ HR)",
+];
+
+function BenefitsView() {
+  const { openImage } = useApp();
+  const [q, setQ] = useState("");
+  const [cat, setCat] = useState("all");
+  const [showImg, setShowImg] = useState(true);
+  const term = q.trim().toLowerCase();
+  const match = (s) => !term || s.toLowerCase().includes(term);
+
+  const coreItems = BENEFIT_ITEMS.filter((b) => b.cat === "core" && (cat === "all" || cat === "core") && match(`${b.title} ${b.tag} ${b.search}`));
+  const leaveBonusItems = BENEFIT_ITEMS.filter((b) => b.cat === "leave_bonus" && (cat === "all" || cat === "leave_bonus") && match(`${b.title} ${b.tag} ${b.search}`));
+  const parkingItems = (cat === "all" || cat === "parking") ? PARKING_BUILDINGS.filter((p) => match(`${p.name} ${p.search}`)) : [];
+  const showDocs = (cat === "all" || cat === "onboarding") && match(`เอกสารที่ต้องเตรียม ${ONBOARDING_DOCS.join(" ")} หักเงินเดือน HR`);
+  const showStart = (cat === "all" || cat === "onboarding") && match("เริ่มงานทุกวันที่ 1 15 ของทุกเดือน ตัดเสาร์ อาทิตย์ เลื่อนออก วันเริ่มงาน");
+  const hasAny = coreItems.length > 0 || leaveBonusItems.length > 0 || parkingItems.length > 0 || showDocs || showStart;
+
+  const renderCard = (b) => (
+    <article key={b.id} className={`ben-card${b.wide ? " wide" : ""}`}>
+      <div className="ben-card-head">
+        <span className="ben-ic"><Icon name={b.icon} size={17} /></span>
+        <div className="ben-title-wrap">
+          <h4 className="ben-title">{b.title}</h4>
+          <span className={`ben-tag ${b.tagTone}`}>{b.tag}</span>
+        </div>
+      </div>
+      <ul className="ben-list">
+        {b.points.map((pt, i) => <li key={i}>{pt}</li>)}
+      </ul>
+      {b.note && <div className={`ben-note ${b.note.tone}`}>{b.note.text}</div>}
+    </article>
+  );
+
+  return (
+    <section className="card pending-card" aria-label="สวัสดิการบริษัท">
+      <div className="card-band">
+        <h2>สวัสดิการบริษัท</h2>
+        <span className="sub">สิทธิประโยชน์ · โบนัส · ค่าที่จอดรถ · เอกสารเริ่มงาน</span>
+        <button type="button" className="btn sm" style={{ marginLeft: "auto" }} aria-pressed={showImg} onClick={() => setShowImg((v) => !v)}>
+          <Icon name="image" size={14} />{showImg ? "ซ่อนรูป" : "ดูรูปต้นฉบับ"}
+        </button>
+      </div>
+      <div className="pending">
+        {showImg && (
+          <div className="ben-img-wrap">
+            <img src={PLANB_BENEFITS_IMG} loading="lazy" alt="อินโฟกราฟิกสวัสดิการบริษัท Plan B Media" className="bld-img" onClick={() => openImage(PLANB_BENEFITS_IMG)} />
+            <span className="ben-img-hint">คลิกที่รูปเพื่อขยายเต็มจอ</span>
+          </div>
+        )}
+        <div className="search-box" style={{ margin: "0 0 10px" }}>
+          <Icon name="search" size={17} />
+          <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="ค้นหาสวัสดิการ… (เช่น Grab, โบนัส, ที่จอดรถ, ลาป่วย, K-Bank)" aria-label="ค้นหาสวัสดิการบริษัท" />
+        </div>
+        <div className="ben-filters" role="group" aria-label="หมวดหมู่สวัสดิการ">
+          {BENEFIT_CATS.map((c) => (
+            <button key={c.id} type="button" className={`tag-chip${cat === c.id ? " on" : ""}`} aria-pressed={cat === c.id} onClick={() => setCat(c.id)}>
+              {c.label}
+            </button>
+          ))}
+        </div>
+
+        {coreItems.length > 0 && (
+          <div className="ben-sec">
+            <h3 className="ben-sec-title"><Icon name="gift" size={17} />สิทธิประโยชน์และประกัน</h3>
+            <div className="ben-grid">{coreItems.map(renderCard)}</div>
+          </div>
+        )}
+
+        {leaveBonusItems.length > 0 && (
+          <div className="ben-sec">
+            <h3 className="ben-sec-title"><Icon name="award" size={17} />วันลาและเงื่อนไขโบนัส</h3>
+            <div className="ben-grid">{leaveBonusItems.map(renderCard)}</div>
+          </div>
+        )}
+
+        {parkingItems.length > 0 && (
+          <div className="ben-sec">
+            <h3 className="ben-sec-title"><Icon name="car" size={17} />ค่าที่จอดรถ (3 อาคาร)</h3>
+            <div className="ben-park-grid">
+              {parkingItems.map((p) => (
+                <article key={p.id} className="ben-park-card">
+                  <div className="ben-park-head">{p.name}</div>
+                  <div className="ben-park-body">
+                    {p.rates.map((r, i) => (
+                      <div key={i}>
+                        <div className="ben-rate">
+                          <span className="ben-rate-label">{r.label}</span>
+                          <span className="ben-rate-val">{r.val}</span>
+                        </div>
+                        {r.sub && <div className="ben-subnote">{r.sub}</div>}
+                      </div>
+                    ))}
+                    {p.warning && <div className="ben-note danger">{p.warning}</div>}
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {(showDocs || showStart) && (
+          <div className="ben-sec">
+            <h3 className="ben-sec-title"><Icon name="file" size={17} />เอกสารและรอบวันเริ่มงาน</h3>
+            <div className="ben-grid">
+              {showDocs && (
+                <article className="ben-card">
+                  <div className="ben-card-head">
+                    <span className="ben-ic"><Icon name="file" size={17} /></span>
+                    <div className="ben-title-wrap">
+                      <h4 className="ben-title">เอกสารที่ต้องเตรียม</h4>
+                      <span className="ben-tag t-info">สำหรับสมัครที่จอดรถ / หักเงินเดือน</span>
+                    </div>
+                  </div>
+                  <ul className="ben-list">
+                    {ONBOARDING_DOCS.map((d, i) => <li key={i}>{d}</li>)}
+                  </ul>
+                </article>
+              )}
+              {showStart && (
+                <article className="ben-card">
+                  <div className="ben-card-head">
+                    <span className="ben-ic"><Icon name="calendar" size={17} /></span>
+                    <div className="ben-title-wrap">
+                      <h4 className="ben-title">รอบวันเริ่มงาน</h4>
+                      <span className="ben-tag t-navy">ประจำทุกเดือน</span>
+                    </div>
+                  </div>
+                  <div className="ben-days">
+                    <span className="ben-day-pill">วันที่ 1</span>
+                    <span className="ben-day-pill">วันที่ 15</span>
+                    <span className="mut" style={{ fontSize: 13 }}>ของทุกเดือน</span>
+                  </div>
+                  <ul className="ben-list">
+                    <li>ตัดวันเสาร์, อาทิตย์ (หากตรงวันหยุดให้เลื่อนออก)</li>
+                  </ul>
+                </article>
+              )}
+            </div>
+          </div>
+        )}
+
+        {!hasAny && <div className="empty">ไม่พบข้อมูลสวัสดิการที่ตรงกับ “{q.trim()}”</div>}
+      </div>
+    </section>
+  );
+}
+
+/* ============================================================
    13. MENU — sync status, export / import backup, sample data, sign out
    ============================================================ */
 function Menu({ user, onExport, onImport, onSample, mentor }) {
@@ -3455,6 +3756,9 @@ function Notebook({ store, user, rc }) {
             <button className={`btn ghost${view === "building" ? " active" : ""}`} onClick={() => setView("building")} aria-label="Building details (รายละเอียดตึก)">
               <Icon name="building" /><span className="label">Building</span>
             </button>
+            <button className={`btn ghost${view === "benefits" ? " active" : ""}`} onClick={() => setView("benefits")} aria-label="สวัสดิการบริษัท (Company Benefits)">
+              <Icon name="gift" /><span className="label">สวัสดิการ</span>
+            </button>
             {filterNode && (
               <button className={`btn ghost${view === "summary" ? " active" : ""}`} onClick={() => setView("summary")} aria-label={`Summary of ${filterNode.name}`}>
                 <Icon name="file" /><span className="label">Summary</span>
@@ -3480,7 +3784,9 @@ function Notebook({ store, user, rc }) {
             ? <div className="card empty"><span className="spinner" style={{ margin: "0 auto" }} /></div>
             : view === "building"
               ? <BuildingView />
-              : view === "summary" && filterNode
+              : view === "benefits"
+                ? <BenefitsView />
+                : view === "summary" && filterNode
               ? <WorkspaceSummary node={filterNode} entries={visible} onOpen={openEntry} editing={posEditing} setEditing={setPosEditing} />
               : view === "pending"
                 ? <PendingTasks entries={visible} onOpen={openEntry} />
